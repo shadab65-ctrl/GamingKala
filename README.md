@@ -1,2 +1,0 @@
-# GamingKala
-GamingKala Android Application
