@@ -24,6 +24,20 @@ jobs:
           unzip -q "$ZIP_FILE" -d extracted
           echo "PROJECT_DIR=extracted/GamingKalaAndroid" >> $GITHUB_ENV
 
+      - name: Fix Java and Kotlin JVM targets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("extracted/GamingKalaAndroid/app/build.gradle.kts")
+          s = p.read_text()
+          s = s.replace(
+              "android {\n",
+              'android {\n    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n    kotlinOptions {\n        jvmTarget = "17"\n    }\n',
+              1
+          )
+          p.write_text(s)
+          PY
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
