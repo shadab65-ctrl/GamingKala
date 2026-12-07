@@ -77,6 +77,10 @@ jobs:
           PY
 
       - name: Build signed Release APK and AAB
+        env:
+          GK_STORE_PASSWORD: ${{ secrets.GK_STORE_PASSWORD }}
+          GK_KEY_ALIAS: ${{ secrets.GK_KEY_ALIAS }}
+          GK_KEY_PASSWORD: ${{ secrets.GK_KEY_PASSWORD }}
         run: gradle assembleRelease bundleRelease
         working-directory: extracted/GamingKalaAndroid
 
